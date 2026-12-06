@@ -162,6 +162,9 @@
   .resbar{border:1px solid #f6d3b8;background:#fff7f0}
   .resbar p{margin:0;font-size:13.5px;line-height:1.55;color:#3b2a1d}
   .resbar .row-actions{margin-top:12px}
+  .resbar .upsell-list{margin:10px 0 0;padding-left:18px;font-size:13.5px;line-height:1.55;color:#3b2a1d}
+  .resbar .upsell-list li{margin:5px 0}
+  .resbar .fine{margin:10px 0 0;font-size:12.5px;line-height:1.5;color:#7a5c45}
   .locked{position:relative}
 
   .upsell{background:radial-gradient(900px 320px at 100% 0%,#2a4767 0%,var(--navy) 55%,#0d1a2b 100%);color:#fff;border:0}
@@ -389,11 +392,17 @@
       </section>
 
       <section class="card resbar" id="resultUpsell">
-        <p><b>The free page stops at 3 listings.</b> The Pro app is <b>$19</b> — or <b>$14.25 with code MIGRATE25</b> — and handles the whole export: no listing cap, the full Shopify product CSV, the audit report CSV, the repriced prices CSV and variation expansion, in one offline HTML file. Or take it with five more seller tools in the <b>$49</b> All-in-One Bundle ($131.98 bought separately).</p>
+        <p id="upsellLead"><b>The free page stops at 3 listings.</b> The Pro app is <b>$19</b> — or <b>$14.25 with code MIGRATE25</b> — one offline HTML file that does the whole export in one pass.</p>
+        <ul class="upsell-list" id="upsellList">
+          <li><b>Every listing in your file</b> — the audit, the Shopify product CSV, the audit report CSV and the repriced prices CSV all cover the whole export, not 3 listings and a 3-row preview.</li>
+          <li><b>Four files in the ZIP</b> — the app, an 8-listing sample CSV, a 3-page printable quick-start, and a README with the fee sources and limits.</li>
+          <li><b>Yours to keep</b> — one-time payment, no account, no subscription, nothing uploaded; it runs with the Wi-Fi off.</li>
+        </ul>
         <div class="row-actions">
-          <a class="btn accent" href="https://8299181964131.gumroad.com/l/etsy-shopify-migrator-pro/MIGRATE25?utm_source=webtool&amp;utm_medium=etsy-migrator&amp;utm_campaign=result-upsell" target="_blank" rel="noopener">Get Pro — $19, or $14.25 with MIGRATE25</a>
-          <a class="btn" href="https://8299181964131.gumroad.com/l/seller-tools-bundle?utm_source=webtool&amp;utm_medium=etsy-migrator&amp;utm_campaign=result-upsell" target="_blank" rel="noopener">All-in-One Bundle — $49</a>
+          <a class="btn accent" href="https://8299181964131.gumroad.com/l/etsy-shopify-migrator-pro/MIGRATE25?utm_source=webtool&amp;utm_medium=etsy-migrator&amp;utm_campaign=result-upsell&amp;utm_content=result-cta" target="_blank" rel="noopener">Get the whole file — $19, or $14.25 with MIGRATE25</a>
+          <a class="btn" href="https://8299181964131.gumroad.com/l/seller-tools-bundle?utm_source=webtool&amp;utm_medium=etsy-migrator&amp;utm_campaign=result-upsell&amp;utm_content=result-bundle" target="_blank" rel="noopener">All-in-One Bundle — $49</a>
         </div>
+        <p class="fine">Digital download, US dollars. The free page first shows you the exact output, so you can decide before paying; Gumroad may add local VAT or sales tax at checkout.</p>
       </section>
     </div>
 
@@ -416,8 +425,8 @@
         <li><strong>Tag cleaner</strong> that removes duplicates and can shorten tags to Etsy's 20 characters.</li>
         <li>The 8-listing sample file and a printable Quick Start guide.</li>
       </ul>
-      <a class="btn accent" href="https://8299181964131.gumroad.com/l/etsy-shopify-migrator-pro">Get the Pro app — $19</a>
-      <p class="bundle">Or take the <a href="https://8299181964131.gumroad.com/l/seller-tools-bundle">$49 bundle of six other Seller Tools</a> — $131.98 bought separately.</p>
+      <a class="btn accent" href="https://8299181964131.gumroad.com/l/etsy-shopify-migrator-pro/MIGRATE25?utm_source=webtool&amp;utm_medium=etsy-migrator&amp;utm_campaign=pro-section&amp;utm_content=pro-cta">Get the Pro app — $19, or $14.25 with MIGRATE25</a>
+      <p class="bundle">Or take the <a href="https://8299181964131.gumroad.com/l/seller-tools-bundle?utm_source=webtool&amp;utm_medium=etsy-migrator&amp;utm_campaign=pro-section&amp;utm_content=pro-bundle">$49 bundle of six other Seller Tools</a> — $131.98 bought separately.</p>
       <p class="fine">One-time purchase. Works offline for as long as you keep the file. Your listings still never leave your device.</p>
     </section>
 
@@ -2063,12 +2072,31 @@ if (typeof module !== "undefined" && module.exports) { module.exports = SellerMi
       notice.appendChild(el("h3", null, (total - analyzed) + " more listing(s) were not analysed"));
       notice.appendChild(el("p", null, "The free tool audits " + FREE_LISTINGS + " listings and previews " + FREE_ROWS + " CSV rows. The Pro app (one HTML file, $19) audits and converts the whole file, however many rows it has."));
       var link = el("p");
-      link.style.marginTop = "8px";
-      var a = el("a", "btn accent", "See the Pro app");
-      a.href = "#pro";
+      link.style.marginTop = "10px";
+      var a = el("a", "btn accent", "Get the whole file — $14.25 with MIGRATE25");
+      a.href = "https://8299181964131.gumroad.com/l/etsy-shopify-migrator-pro/MIGRATE25?utm_source=webtool&utm_medium=etsy-migrator&utm_campaign=result-upsell&utm_content=cap-notice";
+      a.target = "_blank";
+      a.rel = "noopener";
       link.appendChild(a);
+      var see = el("a", null, "See what the Pro app changes ↓");
+      see.href = "#pro";
+      see.style.marginLeft = "12px";
+      see.style.fontSize = "13px";
+      link.appendChild(see);
       notice.appendChild(link);
       cap.appendChild(notice);
+
+      var lead = $("upsellLead");
+      if (lead) {
+        clear(lead);
+        lead.appendChild(el("b", null, "Your file has " + total + " listing(s); " + (total - analyzed) + " of them were not audited and " +
+          (state.build.truncated ? (state.build.totalRows - state.build.stats.rows) + " of the " + state.build.totalRows + " CSV rows are left out of the preview." : "the preview is capped at " + FREE_ROWS + " rows.")));
+        lead.appendChild(document.createTextNode(" The Pro app is "));
+        lead.appendChild(el("b", null, "$19"));
+        lead.appendChild(document.createTextNode(" — or "));
+        lead.appendChild(el("b", null, "$14.25 with code MIGRATE25"));
+        lead.appendChild(document.createTextNode(" — one offline HTML file that does the whole export in one pass."));
+      }
     }
 
     var buildNotes = $("buildNotes");
